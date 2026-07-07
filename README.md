@@ -29,6 +29,57 @@ This repository includes:
 - `xgboost_model.pkl` — Saved trained model
 - `.gitignore` — Files to ignore in Git
 
+## Entity Relationship Diagram (ERD)
+
+The following diagram shows the conceptual entities and relationships for this project:
+
+```mermaid
+erDiagram
+  DATASET {
+    int id PK
+    float cloud_cover
+    float annual
+    float jan_feb
+    float mar_may
+    float jun_sep
+    float oct_dec
+    float avgjune
+    int flood_label
+  }
+  MODEL {
+    int id PK
+    string model_path
+    string algorithm
+    string version
+    datetime trained_at
+  }
+  PREDICTION_REQUEST {
+    int id PK
+    datetime requested_at
+    float cloud_cover
+    float annual
+    float jan_feb
+    float mar_may
+    float jun_sep
+    float oct_dec
+    float avgjune
+  }
+  PREDICTION_RESULT {
+    int id PK
+    int prediction_request_id FK
+    int prediction
+    string prediction_label
+    float confidence
+    float risk_score
+    string risk_factors
+    datetime created_at
+  }
+
+  DATASET ||--o{ MODEL : trains
+  MODEL ||--o{ PREDICTION_RESULT : uses
+  PREDICTION_REQUEST ||--o{ PREDICTION_RESULT : produces
+```
+
 ## Prerequisites
 
 - Python 3.11+ installed
@@ -89,6 +140,25 @@ python -m streamlit run streamlit_app.py --server.port=8501
 Then open:
 
 - `http://localhost:8501`
+
+## Project layout (template-style)
+
+This repository follows a simple template layout:
+
+```
+.
+├─ .github/workflows/   # CI workflow stubs
+├─ models/              # Trained model artifacts
+├─ scripts/             # Convenience scripts to run the app
+├─ src/
+│  ├─ backend/          # Backend entrypoint wrapper
+  │  └─ frontend/         # Frontend entrypoint wrapper
+├─ tests/               # Basic tests
+├─ app.py               # Flask app (root for compatibility)
+├─ streamlit_app.py     # Streamlit UI (root for compatibility)
+├─ requirements.txt
+└─ README.md
+```
 
 ## How to Use
 
